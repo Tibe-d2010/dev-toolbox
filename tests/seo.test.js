@@ -66,6 +66,13 @@ test('seo: canonical URL, Open Graph and Twitter tags point at the live page', (
   }
 });
 
+test('seo: index.html has the Google Search Console verification tag', () => {
+  const tag = '<meta name="google-site-verification" content="v09MYdcqZugyQCBhcBme5ED-O65pTVNGt-fRJvz2t2c" />';
+  assert.ok(indexHtml.includes(tag), 'index.html has the verification meta tag');
+  assert.equal((guideHtml.match(/google-site-verification/g) || []).length, 0, 'guide.html has no verification tag');
+  assert.equal((indexHtml.match(/<script/g) || []).length, 3, 'only the JSON-LD data block and the two local scripts are present');
+});
+
 test('seo: the Open Graph image exists and is a real PNG', () => {
   const image = fs.readFileSync(path.join(ROOT, 'og-image.png'));
   assert.ok(image.length > 500, 'og-image.png is not empty');
