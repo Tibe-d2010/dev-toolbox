@@ -54,6 +54,22 @@ else. Dark mode is the default. It works on desktop and on phone widths.
 If a future change adds an external request, the browser will block it and the console will show
 a CSP error. Keep it that way.
 
+## Search engine setup
+
+- `index.html` and `guide.html` each have a descriptive `<title>`, a meta description, a
+  canonical link, and Open Graph and Twitter card tags for shared links.
+- `index.html` has JSON-LD structured data (`WebApplication`, free, runs in the browser) and a
+  static list of the seven tools with real headings and descriptions. Each tool tab also has
+  its own heading and short description in the page.
+- `og-image.png` is a 1200 x 630 preview image for shared links. Search engines and chat apps
+  fetch it from its own URL; the pages themselves never load it.
+- `robots.txt` allows all crawlers and points to `sitemap.xml`, which lists both live URLs.
+- `tests/seo.test.js` checks the titles, descriptions, canonical links, preview tags, JSON-LD,
+  tool list, `robots.txt` and `sitemap.xml`.
+
+The live sitemap is <https://tibe-d2010.github.io/dev-toolbox/sitemap.xml>. If the site ever
+moves to a new address, update the canonical and Open Graph URLs, `robots.txt` and `sitemap.xml`.
+
 ## Run it locally
 
 There is no build step. Pick one of these:
@@ -113,10 +129,13 @@ with the `main` branch and the `/ (root)` folder. The site is just static files.
 ## Project layout
 
 ```
-index.html                  The tools page: header, privacy line, tabs, about, footer, CSP meta tag
+index.html                  The tools page: header, privacy line, tabs, tool list, about, footer, CSP meta tag
 guide.html                  Plain-language guide: what it is, how to use any tool, each tool, FAQ
 styles.css                  Dark default theme, light theme, responsive layout (tools + guide)
 favicon.svg                 Small local icon (no external image)
+og-image.png                1200 x 630 preview image for shared links (Open Graph, Twitter)
+robots.txt                  Allows all crawlers and points to the sitemap
+sitemap.xml                 Lists the live tools page and guide page
 src/core.js                 Pure functions for every tool (browser + Node, no dependencies)
 src/app.js                  Tabs, panels, buttons, copy, theme and keyboard shortcuts
 src/guide.js                Theme memory and theme button for the guide page (about 60 lines)
