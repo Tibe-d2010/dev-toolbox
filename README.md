@@ -6,6 +6,11 @@ JSON to CSV, CSV to JSON, JSON format, Base64, URL, JWT and Unix timestamps.
 Everything runs in the page. Nothing you paste leaves your browser. There is no backend, no
 account, no tracking, no ads and no external request of any kind.
 
+New to these tools? Open the plain-language guide in [`guide.html`](guide.html). It explains
+the private-by-design promise, how to use any tool, each tool with a small real example, and
+common questions. On the live site it is at
+<https://tibe-d2010.github.io/dev-toolbox/guide.html>.
+
 ## The tools
 
 | # | Tool | What it does |
@@ -20,6 +25,9 @@ account, no tracking, no ads and no external request of any kind.
 
 Every tool has live output, a **Run** button, a **Copy** button with a short "Copied"
 confirmation, an **Example** button and a **Clear** button. Errors are written in plain words.
+The **How it works** guide (`guide.html`) is linked from the header and footer of the tools
+page, and links back to the tools. It has one short section per tool with a real example,
+plus a small FAQ.
 
 Keyboard shortcuts:
 
@@ -105,11 +113,13 @@ with the `main` branch and the `/ (root)` folder. The site is just static files.
 ## Project layout
 
 ```
-index.html                  The page: header, privacy line, tabs, about, footer, CSP meta tag
-styles.css                  Dark default theme, light theme, responsive layout
+index.html                  The tools page: header, privacy line, tabs, about, footer, CSP meta tag
+guide.html                  Plain-language guide: what it is, how to use any tool, each tool, FAQ
+styles.css                  Dark default theme, light theme, responsive layout (tools + guide)
 favicon.svg                 Small local icon (no external image)
 src/core.js                 Pure functions for every tool (browser + Node, no dependencies)
 src/app.js                  Tabs, panels, buttons, copy, theme and keyboard shortcuts
+src/guide.js                Theme memory and theme button for the guide page (about 60 lines)
 tests/*.test.js             One test file per tool, run with `node --test`
 .github/workflows/pages.yml Test and deploy to GitHub Pages
 LICENSE                     MIT
@@ -121,7 +131,7 @@ LICENSE                     MIT
 2. Add a test file in `tests/`.
 3. Add one entry to the `TOOLS` list in `src/app.js`: id, tab label, title, hint, options, example
    and run. The tab, panel, buttons and shortcuts are created for you. Update the `1`–`7` hint text
-   if you go past seven tools.
+   and `guide.html` if you go past seven tools.
 
 ## License
 
