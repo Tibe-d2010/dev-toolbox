@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <!--
+    Privacy guard: the browser refuses every network connection from this page.
+    No external scripts, styles, fonts, images or requests are allowed.
+    Keep this meta tag near the top, before any other resource.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A plain-language guide to Dev Toolbox: what the site is, how to use each tool, and answers to common questions.">
+  <meta name="color-scheme" content="dark light">
+  <title>How it works - Dev Toolbox</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#guide">Skip to the guide</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand brand-link" href="index.html">
+        <img class="brand-mark" src="favicon.svg" alt="" width="30" height="30">
+        <div>
+          <h1>Dev Toolbox</h1>
+          <p class="tagline">How it works. A plain guide for first-time users.</p>
+        </div>
+      </a>
+      <div class="header-actions">
+        <a class="btn btn-link" href="index.html">Back to tools</a>
+        <button type="button" id="theme-toggle" class="btn">Use light mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="guide" class="wrap guide">
+    <p class="privacy">
+      <strong>Private by design:</strong> nothing you paste leaves this browser.
+      Every tool runs locally, and the page blocks all network connections.
+    </p>
+
+    <article class="panel guide-body">
+      <p class="lead">
+        Dev Toolbox is a small set of tools that change, check and explain text.
+        It runs in your web browser, like any web page. You do not need an account.
+        You do not need to install anything. Open a tab, paste your text, and read the result.
+      </p>
+
+      <section class="guide-section" aria-labelledby="what-title">
+        <h2 id="what-title">What this site is</h2>
+        <p>
+          Dev Toolbox has seven tools. Each tool does one job with text: change its format,
+          encode it, decode it, or read it. Developers do these jobs every day.
+        </p>
+        <p>
+          All the work happens on your device, inside the browser tab. Your text is not
+          uploaded to a server. Nobody else can see it. There is no login, no tracking and no ads.
+        </p>
+
+        <h3>Private by design</h3>
+        <p>
+          The page has a rule called a Content-Security-Policy. This rule tells the browser to
+          block every network connection from the page. If the page ever tried to send your
+          text anywhere, the browser would stop it. The rule is in the page source, at the top
+          of <code>index.html</code>.
+        </p>
+        <p>
+          You can also use the site with the internet off. Save the site folder to your computer
+          (see the questions at the end) and open <code>index.html</code>. Every tool still
+          works, because no tool needs the internet.
+        </p>
+      </section>
+
+      <section class="guide-section" aria-labelledby="use-title">
+        <h2 id="use-title">How to use any tool</h2>
+        <p>Every tool works the same way. It takes four short steps:</p>
+        <ol>
+          <li>Pick a tool. Each tool has its own tab at the top of the tools page.</li>
+          <li>Paste or type your text in the <strong>Input</strong> box.</li>
+          <li>Look at the <strong>Output</strong> box. It updates as you type. You can also press <strong>Run</strong> to update it at once.</li>
+          <li>Press <strong>Copy</strong> to put the output on your clipboard. The button says "Copied" for a moment.</li>
+        </ol>
+
+        <h3>The buttons</h3>
+        <ul>
+          <li><strong>Run</strong> does the job again, right now. Live output waits a quarter of a second after you stop typing, so Run is handy to use at once.</li>
+          <li><strong>Example</strong> fills the input with a ready-made sample and runs it. This is the fastest way to see what a tool does.</li>
+          <li><strong>Copy</strong> copies the output text, so you can paste it in another app.</li>
+          <li><strong>Clear</strong> empties the input and the output.</li>
+        </ul>
+
+        <h3>When something is wrong</h3>
+        <p>
+          If the tool cannot read your text, a red message appears under the buttons and the
+          output box stays empty. Read the message: it says what is wrong. For JSON, it also
+          gives the line and the column. Fix the text and the output comes back.
+        </p>
+
+        <h3>Keyboard shortcuts</h3>
+        <ul>
+          <li><kbd>Ctrl</kbd>+<kbd>Enter</kbd> (or <kbd>Cmd</kbd>+<kbd>Enter</kbd> on a Mac): run the open tool.</li>
+          <li><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> (or <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>): copy the output.</li>
+          <li><kbd>1</kbd> to <kbd>7</kbd>: open a tool. This works when your cursor is not in a text box. Hold <kbd>Alt</kbd> to use it from inside a text box.</li>
+          <li><kbd>Esc</kbd>: clear the open tool.</li>
+          <li>Arrow keys, <kbd>Home</kbd> and <kbd>End</kbd>: move between tabs when a tab has focus.</li>
+        </ul>
+        <p>
+          <kbd>Ctrl</kbd> is the Control key on Windows and Linux. <kbd>Cmd</kbd> is the Command
+          key on a Mac.
+        </p>
+      </section>
+
+      <section class="guide-section" aria-labelledby="tools-title">
+        <h2 id="tools-title">The tools</h2>
+        <p>
+          Each section below shows a small, real example. Type it in the tool, or press the
+          <strong>Example</strong> button to see a bigger one.
+        </p>
+
+        <h3>JSON to CSV</h3>
+        <p>
+          JSON is a common way to write data as names and values. CSV is a table: rows of text
+          with commas between the cells. Spreadsheet apps open CSV files. This tool turns JSON
+          into CSV rows.
+        </p>
+        <p>Input:</p>
+        <pre><code>[
+  {"name": "Ada", "contact": {"email": "ada@example.com"}},
+  {"name": "Grace"}
+]</code></pre>
+        <p>Output:</p>
+        <pre><code>name,contact.email
+Ada,ada@example.com
+Grace,</code></pre>
+        <ul>
+          <li>A nested object, like <code>contact</code>, becomes a column with a dot in its name: <code>contact.email</code>.</li>
+          <li>A key that is missing in one row gives an empty cell.</li>
+          <li>An array inside a row is written as JSON text in one cell.</li>
+          <li>You can pick the delimiter (comma, semicolon, pipe or tab) and turn the header row off.</li>
+        </ul>
+        <p>Use it to move data from a web response or a log file into a spreadsheet.</p>
+
+        <h3>CSV to JSON</h3>
+        <p>
+          This is the other direction. Paste table text and get a list of objects. The first row
+          holds the column names. If a value contains a comma, a quote or a line break, put the
+          value inside double quotes. Write a double quote inside a quoted value twice
+          (<code>""</code>).
+        </p>
+        <p>Input:</p>
+        <pre><code>name,note
+Ada,"Loves math, code and CSV"</code></pre>
+        <p>Output:</p>
+        <pre><code>[
+  {
+    "name": "Ada",
+    "note": "Loves math, code and CSV"
+  }
+]</code></pre>
+        <p>
+          Every value comes out as text, even numbers. Each row becomes one object. An unclosed
+          quote gives an error, because the tool cannot tell where the value ends.
+        </p>
+
+        <h3>JSON format / minify</h3>
+        <p>
+          This tool checks that JSON is valid, then shows it in a tidy shape (pretty) or
+          squeezed onto one line (minify). Pretty JSON is easier to read. Minified JSON is
+          smaller to send or store.
+        </p>
+        <p>Input, with a comma that is not allowed:</p>
+        <pre><code>{"name": "Ada",}</code></pre>
+        <p>Error:</p>
+        <pre><code>Invalid JSON on line 1, column 16: Expected a key in double quotes, found '}'.</code></pre>
+        <p>Input, with Mode set to "Minify, one line":</p>
+        <pre><code>{
+  "name": "Ada",
+  "age": 36
+}</code></pre>
+        <p>Output:</p>
+        <pre><code>{"name":"Ada","age":36}</code></pre>
+        <p>
+          A comma is not allowed right before a closing bracket. When you remove it, the JSON
+          is valid. The Mode list also has "Pretty, 2 spaces" and "Pretty, 4 spaces".
+        </p>
+
+        <h3>Base64</h3>
+        <p>
+          Base64 changes text into a safe set of letters, numbers and a few symbols. It is used
+          to carry text through systems that only accept plain characters, like email or a URL.
+          Any UTF-8 text works, including accented letters and Chinese, Japanese or Korean
+          writing.
+        </p>
+        <p>Input, with Mode set to "Encode text":</p>
+        <pre><code>Hello, 世界</code></pre>
+        <p>Output:</p>
+        <pre><code>SGVsbG8sIOS4lueVjA==</code></pre>
+        <p>
+          To go back, set Mode to "Decode base64" and paste the Base64 text. The output is
+          <code>Hello, 世界</code> again.
+        </p>
+        <p class="note">
+          <strong>Base64 is not secret.</strong> It hides nothing. Anyone can decode it in a
+          second. Do not use it to protect a password, a key or a token.
+        </p>
+
+        <h3>URL encode / decode</h3>
+        <p>
+          A URL can only hold some characters as they are. A space, for example, must be
+          written as <code>%20</code>. This tool makes that change (encode) and undoes it
+          (decode).
+        </p>
+        <p>Input, with Mode set to "Encode":</p>
+        <pre><code>json to csv</code></pre>
+        <p>Output:</p>
+        <pre><code>json%20to%20csv</code></pre>
+        <p>
+          Set Mode to "Decode" and paste <code>json%20to%20csv</code> to get
+          <code>json to csv</code> back. A plus sign stays a plus sign; it is not changed into
+          a space. A <code>%</code> that is not followed by two hex digits gives an error.
+        </p>
+
+        <h3>JWT decode</h3>
+        <p>
+          A JWT (JSON Web Token) is a short text that a login system gives you. It has three
+          parts separated by dots: the header, the payload (the claims), and the signature. The
+          claims are facts about you, like your user name or the time the token runs out.
+        </p>
+        <p>
+          This tool reads the header and the payload and shows them as pretty JSON. It also
+          shows the signature as it is.
+        </p>
+        <p class="note">
+          <strong>This tool only reads the token. It does not check if the token is real.</strong>
+          The signature is never checked, so the output starts with "DECODED, NOT VERIFIED".
+          Anyone can write any claims in a token. Do not trust the data until a server has
+          checked the signature.
+        </p>
+        <p>Press <strong>Example</strong> in the JWT tab to see a sample token. The output looks like this:</p>
+        <pre><code>DECODED, NOT VERIFIED
+The signature was not checked. Verify the token on a server before you trust it.
+
+HEADER
+{
+  "alg": "HS256",
+  "typ": "JWT"
+}
+
+PAYLOAD
+{
+  "sub": "1234567890",
+  "name": "Ada Lovelace",
+  "role": "admin",
+  "iat": 1706702400,
+  "exp": 1893456000
+}
+
+SIGNATURE (raw, not verified)
+c2lnbmF0dXJlX25vdF9jaGVja2Vk</code></pre>
+        <p>
+          Characters that are not allowed in base64url give an error, for example a space or an
+          exclamation mark. You can paste a token with or without the word "Bearer" in front.
+        </p>
+
+        <h3>Unix timestamp</h3>
+        <p>
+          Computers often store a time as one number: the number of seconds since 1 January
+          1970 at 00:00 UTC. That number is called a Unix timestamp. UTC is the world clock.
+          Your local time can be different, so the tool shows both.
+        </p>
+        <p>Input, with Direction set to "Timestamp to date":</p>
+        <pre><code>0</code></pre>
+        <p>Output:</p>
+        <pre><code>UTC:   1970-01-01T00:00:00.000Z
+Local: Thu Jan 01 1970 00:00:00 GMT+0000 (Coordinated Universal Time)</code></pre>
+        <p>The Local line uses your computer's time zone, so it may look different.</p>
+        <p>Input <code>1706702400</code> gives <code>UTC:   2024-01-31T12:00:00.000Z</code>.</p>
+        <p>
+          To go the other way, set Direction to "Date to timestamp" and type a date in ISO 8601
+          form, for example <code>2024-01-31T12:00:00Z</code>. You get the seconds and the
+          milliseconds. Numbers with 11 or more digits are read as milliseconds. Smaller
+          numbers are read as seconds.
+        </p>
+      </section>
+
+      <section class="guide-section" aria-labelledby="faq-title">
+        <h2 id="faq-title">Common questions</h2>
+
+        <h3>Is my data saved?</h3>
+        <p>
+          No. Your input and output stay on the page. When you close or reload the tab, they
+          are gone. The site stores two small things in your browser, in a place called
+          localStorage: the theme you picked (dark or light) and the last tool you had open.
+          Nothing else is saved, and nothing is sent anywhere.
+        </p>
+
+        <h3>Why do I see an error?</h3>
+        <p>
+          An error means the tool cannot read your text. For example, JSON format needs valid
+          JSON, so a trailing comma gives an error. A CSV needs its quotes to be closed. Base64
+          needs the right characters. The red message tells you what is wrong. For JSON, it
+          also gives the line and the column. Fix the text and the output comes back. Nothing
+          is broken.
+        </p>
+
+        <h3>What does the Copy button do?</h3>
+        <p>
+          It copies the output text to your clipboard, so you can paste it in another app. The
+          button changes to "Copied" for about a second and a half, and a short note appears
+          under the buttons. If the browser blocks the clipboard, the page says so. Then click
+          in the output box, select the text, and copy it by hand.
+        </p>
+
+        <h3>Can I use it offline or on my own computer?</h3>
+        <p>
+          Yes. The whole site is a few small files. Open the GitHub repository (the link is in
+          the footer), choose <strong>Code</strong>, then <strong>Download ZIP</strong>, and
+          unzip the file. Then double-click <code>index.html</code>. It opens in your browser
+          like any page and works with no internet. You can also put the folder on any static
+          web server, or publish it with GitHub Pages like this copy. To use a local server
+          instead, run <code>python3 -m http.server 8080</code> in the folder and open
+          <code>http://localhost:8080</code>.
+        </p>
+
+        <h3>Is the code open?</h3>
+        <p>
+          Yes. Dev Toolbox is open source under the MIT license. You can read it, change it and
+          share it. The source is on GitHub.
+        </p>
+      </section>
+
+      <p class="back-row">
+        <a class="btn btn-primary btn-link" href="index.html">Back to the tools</a>
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>
+        Dev Toolbox &middot; How it works &middot; MIT License &middot;
+        <a href="https://github.com/Tibe-d2010/dev-toolbox" rel="noopener">Source on GitHub</a>
+      </p>
+      <p>Runs fully in your browser. Works offline.</p>
+    </div>
+  </footer>
+
+  <script src="src/guide.js"></script>
+</body>
+</html>
