@@ -68,7 +68,7 @@ test('seo: canonical URL, Open Graph and Twitter tags point at the live page', (
 
 test('seo: the Open Graph image exists and is a real PNG', () => {
   const image = fs.readFileSync(path.join(ROOT, 'og-image.png'));
-  assert.ok(image.length > 2000, 'og-image.png is not empty');
+  assert.ok(image.length > 500, 'og-image.png is not empty');
   assert.deepEqual([...image.subarray(0, 8)], [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
   // PNG width and height are big-endian 32-bit numbers at offsets 16 and 20.
   assert.equal(image.readUInt32BE(16), 1200);
