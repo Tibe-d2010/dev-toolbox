@@ -9,9 +9,60 @@
   -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A private offline toolbox for developers: JSON to CSV, CSV to JSON, JSON format, Base64, URL, JWT and Unix timestamps. Nothing you paste leaves your browser.">
+  <title>Free Online Dev Tools: JSON to CSV, Base64, JWT, Timestamp | Dev Toolbox</title>
+  <meta name="description" content="Free, private browser tools: JSON to CSV, CSV to JSON, JSON format, Base64, URL, JWT decode and Unix timestamps. Nothing is uploaded and it works offline.">
   <meta name="color-scheme" content="dark light">
-  <title>Dev Toolbox - private offline text tools for developers</title>
+  <link rel="canonical" href="https://tibe-d2010.github.io/dev-toolbox/">
+
+  <!-- Link previews (Open Graph and Twitter cards). No external image is loaded by the page itself. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dev Toolbox">
+  <meta property="og:title" content="Free Online Dev Tools: JSON to CSV, Base64, JWT, Timestamp">
+  <meta property="og:description" content="Seven free, private tools that run in your browser. Nothing you paste is uploaded, and the tools work offline.">
+  <meta property="og:url" content="https://tibe-d2010.github.io/dev-toolbox/">
+  <meta property="og:image" content="https://tibe-d2010.github.io/dev-toolbox/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dev Toolbox: free, private browser tools for JSON, CSV, Base64, URL, JWT and Unix timestamps.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Online Dev Tools: JSON to CSV, Base64, JWT, Timestamp">
+  <meta name="twitter:description" content="Seven free, private tools that run in your browser. Nothing you paste is uploaded, and the tools work offline.">
+  <meta name="twitter:image" content="https://tibe-d2010.github.io/dev-toolbox/og-image.png">
+  <meta name="twitter:image:alt" content="Dev Toolbox: free, private browser tools for JSON, CSV, Base64, URL, JWT and Unix timestamps.">
+
+  <!-- Structured data for search engines. This is data, not code. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Dev Toolbox",
+    "url": "https://tibe-d2010.github.io/dev-toolbox/",
+    "description": "Free, private browser tools for developers: JSON to CSV, CSV to JSON, JSON format, Base64, URL, JWT decode and Unix timestamps. Nothing you paste leaves your browser.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any web browser",
+    "browserRequirements": "Requires JavaScript.",
+    "isAccessibleForFree": true,
+    "inLanguage": "en",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "license": "https://github.com/Tibe-d2010/dev-toolbox/blob/main/LICENSE",
+    "screenshot": "https://tibe-d2010.github.io/dev-toolbox/og-image.png",
+    "sameAs": ["https://github.com/Tibe-d2010/dev-toolbox"],
+    "featureList": [
+      "JSON to CSV: turn JSON objects into CSV rows",
+      "CSV to JSON: turn CSV rows into JSON objects",
+      "JSON format and minify: pretty-print or minify JSON with line and column errors",
+      "Base64 encode and decode: UTF-8 safe text encoding",
+      "URL encode and decode: standard percent-encoding",
+      "JWT decode: read the header and payload without verifying the signature",
+      "Unix timestamp converter: timestamp to date and date to timestamp"
+    ]
+  }
+  </script>
+
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -53,6 +104,44 @@
     <noscript>
       <p class="privacy">This toolbox needs JavaScript to run. It still makes no network requests.</p>
     </noscript>
+
+    <section id="tools-list" class="tool-list" aria-labelledby="tools-list-title">
+      <h2 id="tools-list-title">Seven free tools on this page</h2>
+      <p class="tool-list-intro">
+        Each tool has its own tab at the top of this page. Click a name to open that tool.
+        Everything runs in your browser, nothing is uploaded, and it all works offline.
+      </p>
+      <ul class="tool-list-items">
+        <li>
+          <h3><a href="#panel-json-to-csv" data-tool="json-to-csv">JSON to CSV</a></h3>
+          <p>Convert JSON to CSV. Turns one object or an array of objects into table rows that open in any spreadsheet. Nested objects become dot columns like contact.email.</p>
+        </li>
+        <li>
+          <h3><a href="#panel-csv-to-json" data-tool="csv-to-json">CSV to JSON</a></h3>
+          <p>Convert CSV to JSON. The first row becomes the field names, and quoted fields with commas, quotes or line breaks are handled the right way.</p>
+        </li>
+        <li>
+          <h3><a href="#panel-json-format" data-tool="json-format">JSON format and minify</a></h3>
+          <p>Format JSON with 2 or 4 spaces, or minify it onto one line. Bad JSON gets a plain error message with the line and column.</p>
+        </li>
+        <li>
+          <h3><a href="#panel-base64" data-tool="base64">Base64 encode and decode</a></h3>
+          <p>Encode text to Base64, or decode Base64 back to text. It is UTF-8 safe, so accents, Chinese, Japanese and Korean text, and emoji round trip.</p>
+        </li>
+        <li>
+          <h3><a href="#panel-url" data-tool="url">URL encode and decode</a></h3>
+          <p>Percent-encode text for a URL, or decode an encoded URL back to plain text. A plus sign stays a plus sign.</p>
+        </li>
+        <li>
+          <h3><a href="#panel-jwt" data-tool="jwt">JWT decode</a></h3>
+          <p>Decode a JWT and read the header and payload as pretty JSON. It only reads the token and does not check the signature, so verify tokens on a server.</p>
+        </li>
+        <li>
+          <h3><a href="#panel-timestamp" data-tool="timestamp">Unix timestamp converter</a></h3>
+          <p>Convert a Unix timestamp to a UTC and local date, or turn a date back into Unix seconds and milliseconds.</p>
+        </li>
+      </ul>
+    </section>
 
     <section id="about" class="about" aria-labelledby="about-title">
       <h2 id="about-title">Why this exists</h2>
