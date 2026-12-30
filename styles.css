@@ -460,6 +460,70 @@ kbd {
   margin: 0;
 }
 
+/* ---------- Static tool list (readable without JavaScript) ---------- */
+
+.tool-list {
+  margin-top: 34px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+}
+
+.tool-list h2 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+}
+
+.tool-list-intro {
+  margin: 0 0 14px;
+  max-width: 72ch;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.tool-list-items {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tool-list-items li {
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.tool-list-items h3 {
+  margin: 0 0 4px;
+  font-size: 0.98rem;
+}
+
+.tool-list-items h3 a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.tool-list-items h3 a:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.tool-list-items p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+@media (min-width: 720px) {
+  .tool-list-items {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 /* ---------- Guide page ---------- */
 
 .btn-link {
