@@ -394,6 +394,21 @@
     if (focusInput) views[id].input.focus();
   }
 
+  // Links in the static tool list under the tools open the matching tab.
+  function openFromLink(event) {
+    var link = event.currentTarget;
+    var id = link.getAttribute('data-tool');
+    if (!views[id]) return;
+    event.preventDefault();
+    switchTool(id, false);
+    views[id].panel.scrollIntoView({ block: 'start' });
+    try {
+      views[id].input.focus({ preventScroll: true });
+    } catch (error) {
+      views[id].input.focus();
+    }
+  }
+
   function buildOption(view, option) {
     var label = el('label', 'option');
     label.appendChild(document.createTextNode(option.label + ' '));
@@ -662,6 +677,11 @@
     switchTool(views[storedTool] ? storedTool : TOOLS[0].id, false);
 
     document.addEventListener('keydown', handleGlobalKey);
+
+    var toolLinks = document.querySelectorAll('[data-tool]');
+    Array.prototype.forEach.call(toolLinks, function (link) {
+      link.addEventListener('click', openFromLink);
+    });
   }
 
   if (document.readyState === 'loading') {
