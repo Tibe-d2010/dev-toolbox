@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tibe-d2010.github.io/dev-toolbox/sitemap.xml
