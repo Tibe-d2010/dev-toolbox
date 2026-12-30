@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <!--
+    Privacy guard: the browser refuses every network connection from this page.
+    No external scripts, styles, fonts, images or requests are allowed.
+    Keep this meta tag near the top, before any other resource.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A private offline toolbox for developers: JSON to CSV, CSV to JSON, JSON format, Base64, URL, JWT and Unix timestamps. Nothing you paste leaves your browser.">
+  <meta name="color-scheme" content="dark light">
+  <title>Dev Toolbox - private offline text tools for developers</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to tools</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <div class="brand">
+        <img class="brand-mark" src="favicon.svg" alt="" width="30" height="30">
+        <div>
+          <h1>Dev Toolbox</h1>
+          <p class="tagline">Small text tools for developers. No accounts, no ads, no uploads.</p>
+        </div>
+      </div>
+      <button type="button" id="theme-toggle" class="btn">Use light mode</button>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <p class="privacy">
+      <strong>Private by design:</strong> nothing you paste leaves this browser.
+      Every tool runs locally, and the page blocks all network connections.
+    </p>
+
+    <nav id="tabs" class="tabs" role="tablist" aria-label="Tools"></nav>
+    <div id="panels"></div>
+
+    <p class="keys">
+      Keys: <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>Enter</kbd> run &middot;
+      <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> copy &middot;
+      <kbd>1</kbd>&ndash;<kbd>7</kbd> switch tools (outside the text box, or with <kbd>Alt</kbd>) &middot;
+      <kbd>Esc</kbd> clear
+    </p>
+
+    <noscript>
+      <p class="privacy">This toolbox needs JavaScript to run. It still makes no network requests.</p>
+    </noscript>
+
+    <section id="about" class="about" aria-labelledby="about-title">
+      <h2 id="about-title">Why this exists</h2>
+      <p>
+        Developers often paste private data, like API tokens, customer records or log lines, into
+        converter sites full of ads and trackers. Dev Toolbox does the same everyday jobs in one
+        small page. Every conversion runs in your browser, and nothing is sent to a server.
+      </p>
+      <p>
+        The privacy claim is not only a promise. A Content-Security-Policy in the page blocks all
+        network connections, so the browser itself refuses to send your data anywhere. The source
+        is open and small enough to read in a few minutes.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>
+        Dev Toolbox &middot; MIT License &middot;
+        <a href="https://github.com/Tibe-d2010/dev-toolbox" rel="noopener">Source on GitHub</a>
+      </p>
+      <p>Runs fully in your browser. Works offline.</p>
+    </div>
+  </footer>
+
+  <script src="src/core.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
